@@ -1,0 +1,37 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Node modules (frontend will npm install during build)
+frontend/node_modules
+
+# Go cache
+backend/aegiswaf-server
+backend/aegiswaf
+
+# Temp files
+*.log
+*.pid
+tmp/
+
+# Documentation
+*.md
+!README.md
+
+# Docker files
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Local config
+backend/config.yaml
+
+# OS files
+.DS_Store
+Thumbs.db

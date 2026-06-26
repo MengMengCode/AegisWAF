@@ -1,0 +1,43 @@
+# AegisWAF 配置文件
+# 注意：敏感信息应通过环境变量设置，此文件中的值仅为默认值/占位符
+# 环境变量优先级高于此配置文件
+
+server:
+  adminPort: "9879"
+  adminPath: "/admin"
+
+database:
+  # 通过环境变量 DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME 覆盖
+  host: "localhost"
+  port: "3306"
+  user: "aegiswaf"
+  password: ""
+  dbname: "aegiswaf"
+
+redis:
+  # 通过环境变量 REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_DB 覆盖
+  host: "localhost"
+  port: "6379"
+  password: ""
+  db: 0
+
+security:
+  # 通过环境变量 JWT_SECRET, ADMIN_USERNAME, ADMIN_PASSWORD 覆盖
+  jwtSecret: "change-me-in-production"
+  adminUsername: "admin"
+  adminPassword: "change-me"
+  acmeEmail: ""
+  # ACME Directory URL（生产环境）
+  acmeDirectoryURL: "https://acme-v02.api.letsencrypt.org/directory"
+
+  # ZeroSSL（ACME）通常需要 External Account Binding (EAB)
+  # 从 ZeroSSL 控制台获取 EAB KID 与 HMAC Key。
+  # 建议将 HMAC Key 填为 base64 字符串（程序也会尝试按原文作为 bytes 使用）。
+  zeroSSLEABKID: ""
+  zeroSSLEABHMACKey: ""
+  
+  # 熔断器配置
+  circuitBreakerEnabled: true
+  circuitBreakerWindowSeconds: 60
+  circuitBreakerThreshold: 20
+  circuitBreakerBlockSeconds: 600

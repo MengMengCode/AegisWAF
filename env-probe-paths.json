@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-01-06T00:00:00Z",
+  "ruleset": {
+    "name": "环境变量文件探测路径（导入到自定义规则库）",
+    "description": "常见 .env 环境变量文件探测路径规则。建议导入到【自定义规则库(ID=1)】以便用户可编辑/可关闭。",
+    "type": "custom",
+    "source": "AegisWAF",
+    "version": "1",
+    "enabled": true,
+    "editable": true
+  },
+  "patterns": [
+    {
+      "name": "ENV Probe: /.env",
+      "pattern": "(?i)^/\\.env$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：直接探测环境变量文件 /.env",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.local",
+      "pattern": "(?i)^/\\.env\\.local$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：常见本地环境文件 /.env.local",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.*.local",
+      "pattern": "(?i)^/\\.env\\.(?:dev|development|test|testing|stage|staging|prod|production)\\.local$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：常见多环境本地文件（如 /.env.development.local /.env.production.local）",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.dev",
+      "pattern": "(?i)^/\\.env\\.(?:dev|development)$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：开发环境文件 /.env.dev /.env.development",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.test",
+      "pattern": "(?i)^/\\.env\\.(?:test|testing)$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：测试环境文件 /.env.test /.env.testing",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.stage",
+      "pattern": "(?i)^/\\.env\\.(?:stage|staging)$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：预发环境文件 /.env.stage /.env.staging",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.prod",
+      "pattern": "(?i)^/\\.env\\.(?:prod|production)$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：生产环境文件 /.env.prod /.env.production",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env backup/swap",
+      "pattern": "(?i)^/\\.env(?:\\.(?:bak|backup|old|orig|save|swp|tmp)|~)$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：常见备份/临时/交换文件（如 /.env.bak /.env.old /.env~ /.env.swp）",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.env.* (any suffix)",
+      "pattern": "(?i)^/\\.env\\.[a-z0-9._-]{1,64}$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：泛化的 .env 变体（如 /.env.example /.env.sample /.env.dist）",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: /.envrc",
+      "pattern": "(?i)^/\\.envrc$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "high",
+      "enabled": true,
+      "description": "路径匹配：direnv 环境变量文件 /.envrc",
+      "auto_added": false
+    },
+    {
+      "name": "ENV Probe: */.env* (subdir)",
+      "pattern": "(?i)^/.+/\\.env(?:\\.[a-z0-9._-]{1,64})?$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：子目录中的 .env 或其变体（如 /config/.env /app/.env.local /x/.env.prod）",
+      "auto_added": false
+    },
+    {
+      "name": "GIT Probe: /.git (any)",
+      "pattern": "(?i)^/\\.git(?:/.*)?$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：Git 目录探测（如 /.git/HEAD /.git/config）",
+      "auto_added": false
+    },
+    {
+      "name": "GIT Probe: */.git (subdir)",
+      "pattern": "(?i)^/.+/\\.git(?:/.*)?$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "critical",
+      "enabled": true,
+      "description": "路径匹配：子目录 Git 目录探测（如 /app/.git/config）",
+      "auto_added": false
+    },
+    {
+      "name": "GIT Probe: /.gitignore",
+      "pattern": "(?i)^/\\.gitignore$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "medium",
+      "enabled": true,
+      "description": "路径匹配：Git 忽略文件探测（可能泄露目录结构）",
+      "auto_added": false
+    },
+    {
+      "name": "Backup Archive: common names",
+      "pattern": "(?i)^/(?:backup|backups|www|wwwroot|site|web|website|root|public|public_html|html|htdocs|app|src|source|code|db|database|data|dump|export|logs?)(?:[._-]?(?:\\d{4}(?:[-_]?\\d{2}){0,2})?)?\\.(?:zip|rar|7z|tar|tgz|tar\\.gz|tar\\.bz2|tar\\.xz)$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "high",
+      "enabled": true,
+      "description": "路径匹配：常见备份包/归档文件名（如 /backup.zip /wwwroot.tar.gz /site-2026-01-06.7z）",
+      "auto_added": false
+    },
+    {
+      "name": "Backup DB Dump: common names",
+      "pattern": "(?i)^/(?:db|database|dump|backup|backups|export)(?:[._-]?(?:\\d{4}(?:[-_]?\\d{2}){0,2})?)?\\.(?:sql|dump|bak)(?:\\.(?:gz|zip|7z))?$",
+      "pattern_type": "regex",
+      "attack_type": "info_disclosure",
+      "risk_level": "high",
+      "enabled": true,
+      "description": "路径匹配：常见数据库导出/备份文件（如 /db.sql /dump.sql.gz /database.dump）",
+      "auto_added": false
+    }
+  ]
+}
